@@ -28,7 +28,45 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    // Step 3: Declare variables and array to store binary digits
+    int num, rem, binary[32];
+    int i = 0, k;
+
+    // Step 4: Read the decimal number from the user
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
+
+    // Handle edge case if user enters 0
+    if (num == 0) {
+        printf("Binary equivalent: 0\n");
+        return 0;
+    }
+
+    // Step 5 & 6: Extract remainders by repeatedly dividing by 2
+    while (num > 0) {
+        rem = num % 2;
+        binary[i] = rem;
+        i++;
+        num = num / 2;
+    }
+
+    // Step 7: Display binary digits in reverse order (from i - 1 down to 0)
+    printf("Binary equivalent: ");
+    for (k = i - 1; k >= 0; k--) {
+        printf("%d", binary[k]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+Enter a decimal number: 13
+Binary equivalent: 1101
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +105,98 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    // Step 3: Declare variables and position array pos[2][2]
+    int i, j, k, m, min, max;
+    int pos[2][2];
+    int found = 0;
+
+    // Step 4: Read the order of the square matrix m
+    printf("Enter the order of the square matrix (m): ");
+    scanf("%d", &m);
+
+    // Step 5: Declare an m x m matrix and read its elements
+    int matrix[m][m];
+    printf("Enter the elements of the %d x %d matrix:\n", m, m);
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < m; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    // Step 6: Display the matrix
+    printf("\nEntered Matrix:\n");
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < m; j++) {
+            printf("%d\t", matrix[i][j]);
+        }
+        printf("\n");
+    }
+
+    // Step 7: Check each row for a saddle point
+    for (i = 0; i < m; i++) {
+        // Step 7.1: Set min as the first element of row i
+        min = matrix[i][0];
+        pos[0][0] = i;
+        pos[0][1] = 0;
+
+        // Step 7.2: Scan row i to find its minimum element and store position in pos[0]
+        for (k = 1; k < m; k++) {
+            if (matrix[i][k] < min) {
+                min = matrix[i][k];
+                pos[0][0] = i;
+                pos[0][1] = k;
+            }
+        }
+
+        // Step 7.3: Let j be the column of this minimum element
+        j = pos[0][1];
+
+        // Step 7.4: Set max as the first element of column j
+        max = matrix[0][j];
+        pos[1][0] = 0;
+        pos[1][1] = j;
+
+        // Step 7.5: Scan column j to find its maximum element and store position in pos[1]
+        for (k = 1; k < m; k++) {
+            if (matrix[k][j] > max) {
+                max = matrix[k][j];
+                pos[1][0] = k;
+                pos[1][1] = j;
+            }
+        }
+
+        // Step 8: Check if min == max and their positions match
+        if (min == max && pos[0][0] == pos[1][0] && pos[0][1] == pos[1][1]) {
+            printf("\nSaddle Point found: %d at position (%d, %d) [Row %d, Column %d]\n",
+                   min, pos[0][0], pos[0][1], pos[0][0] + 1, pos[0][1] + 1);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("\nNo Saddle Point exists in the given matrix.\n");
+    }
+
+    return 0;
+}
+
 # Output:
+Enter the order of the square matrix (m): 3
+Enter the elements of the 3 x 3 matrix:
+1 2 3
+4 5 6
+7 8 9
+
+Entered Matrix:
+1	2	3	
+4	5	6	
+7	8	9	
+
+Saddle Point found: 7 at position (2, 0) [Row 3, Column 1]
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +230,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    // Step 3: Declare character arrays s and d, and loop variables
+    char s[100], d[100];
+    int len = 0, i, j;
+
+    // Step 4: Read the string (including spaces) from the user
+    printf("Enter a string: ");
+    scanf("%[^\n]s", s);
+
+    // Step 5: Find the length of string s until '\0' is encountered
+    while (s[len] != '\0') {
+        len++;
+    }
+
+    // Step 6: Initialize counter j for the reversed string
+    j = 0;
+
+    // Step 7: Copy characters from the end of s to the beginning of d
+    for (i = len - 1; i >= 0; i--) {
+        d[j] = s[i];
+        j++;
+    }
+
+    // Step 8: Terminate the reversed string d with '\0'
+    d[j] = '\0';
+
+    // Step 9: Print the reversed string
+    printf("Reversed string: %s\n", d);
+
+    return 0;
+}
+
 # Output:
+Enter a string: Hello World
+Reversed string: dlroW olleH
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +301,56 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    // Step 3: Declare string s, visited array initialized to 0, and variables
+    char s[100];
+    int visited[256] = {0};
+    int i, j, n, count;
+
+    // Step 4: Read the string (including spaces) from the user
+    printf("Enter a string: ");
+    scanf("%[^\n]", s);
+
+    // Step 5: Calculate the length of the string using strlen()
+    n = strlen(s);
+
+    printf("\nCharacter Frequencies:\n");
+
+    // Step 6 & 7: Count and display frequency of each unique character
+    for (i = 0; i < n; i++) {
+        if (visited[(unsigned char)s[i]] == 0) {
+            count = 0;
+
+            for (j = 0; j < n; j++) {
+                if (s[i] == s[j]) {
+                    count++;
+                }
+            }
+
+            printf("'%c' : %d\n", s[i], count);
+            visited[(unsigned char)s[i]] = 1;
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+Enter a string: programming
+
+Character Frequencies:
+'p' : 1
+'r' : 2
+'o' : 1
+'g' : 2
+'a' : 1
+'m' : 2
+'i' : 1
+'n' : 1
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +384,65 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    // Step 3: Declare input string str and 2D array words
+    char str[200], words[50][50];
+    int i = 0, j = 0, k = 0, total_words = 0;
+
+    // Step 4: Read the input string (including spaces)
+    printf("Enter a string: ");
+    scanf("%[^\n]s", str);
+
+    // Step 5: Split the string into individual words
+    for (i = 0; str[i] != '\0'; i++) {
+        if (str[i] == ' ') {
+            if (k > 0) { // Avoid creating empty words for extra spaces
+                words[j][k] = '\0';
+                j++;
+                k = 0;
+            }
+        } else {
+            words[j][k] = str[i];
+            k++;
+        }
+    }
+    if (k > 0) {
+        words[j][k] = '\0';
+        total_words = j + 1;
+    } else {
+        total_words = j;
+    }
+
+    // Step 6: Compare each word with subsequent words and mark duplicates
+    for (i = 0; i < total_words; i++) {
+        if (words[i][0] != '\0') {
+            for (j = i + 1; j < total_words; j++) {
+                if (strcmp(words[i], words[j]) == 0) {
+                    words[j][0] = '\0'; // Mark duplicate word
+                }
+            }
+        }
+    }
+
+    // Step 7: Print all words that are not marked as duplicates
+    printf("String after removing duplicate words: ");
+    for (i = 0; i < total_words; i++) {
+        if (words[i][0] != '\0') {
+            printf("%s ", words[i]);
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+Enter a string: C is fun and C is powerful
+String after removing duplicate words: C is fun and powerful 
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
